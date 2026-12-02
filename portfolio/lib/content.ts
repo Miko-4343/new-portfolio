@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Miha Kos",
-  email: "mihako43@gmail.com",
+  email: "contact@kosmiha.eu",
   github: "https://github.com/Miko-4343",
   linkedin: "https://www.linkedin.com/in/miha-kos-575422332/",
   photographyUrl: "https://gallery.kosmiha.eu",
