@@ -86,8 +86,7 @@ export default function ContactForm() {
           When you submit this form, I collect your name, email, and message
           only to respond to your inquiry. I do not store your information
           permanently or share it with third parties. You can withdraw your
-          consent at any time by contacting me at <b>contact@kosmiha.eu</b>
-          [cite: 2].
+          consent at any time by contacting me at <b>contact@kosmiha.eu</b>.
         </p>
 
         <label htmlFor="privacy" className="privacy-check">
