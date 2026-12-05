@@ -28,4 +28,4 @@ jobs:
       - name: Pull and restart containers
         run: |
           ssh -i ~/.ssh/id_ed25519 "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
-            "set -e; cd '${{ secrets.DEPLOY_PATH }}' && git pull --ff-only && docker compose down && docker compose up -d"
+            "set -e; cd '${{ secrets.DEPLOY_PATH }}' && docker compose down && git pull --ff-only && docker compose up -d"
