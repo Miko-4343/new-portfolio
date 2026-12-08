@@ -192,19 +192,10 @@
   </footer>
 
   <script>
-    // ── Config ──────────────────────────────────────────────
-    // Base URL of your CDN folder that holds the photos. Paths in photos.json
-    // are relative to it (e.g. "seoul/IMG_0412.jpg"). Absolute URLs are used as-is.
-    const CDN_BASE = "https://cdn.example.com/photos";
-
-    // Grid thumbnails. Change this if your CDN resizes on the fly, e.g. Cloudflare:
-    //   return `${CDN_BASE}/cdn-cgi/image/width=600,quality=80/${path}`;
-    function thumb(path) { return cdn(path); }
-
-    function cdn(path) {
-      if (/^https?:\/\//.test(path)) return path;
-      return `${CDN_BASE.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
-    }
+    // Photo URLs come straight from photos.json: each "src" is the full CDN URL.
+    // For smaller grid thumbnails from a CDN that resizes on the fly, change thumb().
+    function thumb(src) { return src; }
+    function cdn(src) { return src; }
 
     // ── Theme toggle (shares the portfolio's "theme" key) ───
     (function () {
