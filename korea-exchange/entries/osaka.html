@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Osaka | Korean Chronicles</title>
+  <meta name="description" content="Osaka, Osaka, JP.">
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap-wide nav-inner">
+      <a href="../index.html" class="prompt"><span class="at">~/</span>korean-chronicles</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#volumes">volumes</a>
+        <a href="../index.html#statement">statement</a>
+        <a class="hide-sm" href="https://gallery.kosmiha.eu">photography</a>
+        <a class="hide-sm" href="https://kosmiha.eu">portfolio</a>
+        <button type="button" class="toggle" id="theme-toggle" aria-label="Toggle theme">theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap entry">
+    <a class="back" href="../index.html#volumes">← all volumes</a>
+    <div class="entry-num">09</div>
+    <h1>Osaka</h1>
+    <div class="entry-meta">Osaka, JP · 19.12 – 23.12.2026 <span class="badge planned">not yet · planned</span></div>
+    <div class="entry-body">
+      <p class="muted">This trip hasn't happened yet.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap-wide">
+      <div class="footer-row">
+        <div>
+          <div style="font-weight:700;color:var(--fg);">Korean Chronicles</div>
+          <div>An ongoing archive · 2026</div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="https://gallery.kosmiha.eu">photography</a>
+          <a href="https://kosmiha.eu">portfolio</a>
+          <a href="mailto:contact@kosmiha.eu">email</a>
+          <a href="https://github.com/Miko-4343" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="https://www.linkedin.com/in/miha-kos-575422332/" target="_blank" rel="noopener noreferrer">linkedin</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("theme-toggle");
+      btn.addEventListener("click", () => {
+        const cur = document.documentElement.dataset.theme ||
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -192,9 +192,9 @@
   </footer>
 
   <script>
-    // Photo URLs come straight from photos.json: each "src" is the full CDN URL.
-    // For smaller grid thumbnails from a CDN that resizes on the fly, change thumb().
-    function thumb(src) { return src; }
+    // Photo URLs come straight from photos.json: "src" is the full-size image,
+    // "thumb" is the small version used in the grid (falls back to src).
+    function thumb(p) { return p.thumb || p.src; }
     function cdn(src) { return src; }
 
     // ── Theme toggle (shares the portfolio's "theme" key) ───
@@ -278,7 +278,7 @@
           g.photos.forEach((p, i) => {
             const idx = start + i;
             const img = el("img", {
-              src: thumb(p.src), alt: p.title ?? `${g.name} photo`,
+              src: thumb(p), alt: p.title ?? `${g.name} photo`,
               width: p.width, height: p.height, loading: "lazy", decoding: "async",
             });
             img.style.aspectRatio = `${p.width} / ${p.height}`;
