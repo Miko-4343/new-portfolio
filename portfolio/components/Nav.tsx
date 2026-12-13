@@ -1,30 +1,18 @@
 import Link from "next/link";
-import { nav, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   return (
     <header className="nav">
       <div className="wrap-wide nav-inner">
-        <Link href="/" className="prompt">
-          <span className="at">~/</span>
-          {site.name
-            .toLowerCase()
-            .replace(/[^a-z]+/g, "-")
-            .replace(/^-|-$/g, "")}
+        <Link href="https://kosmiha.eu/" className="prompt">
+          <span className="at">~/</span>miha-kos
         </Link>
         <nav className="nav-links" aria-label="Primary">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href}>
-              {n.label.toLowerCase()}
-            </Link>
-          ))}
-          <Link className="hide-sm" href={site.photographyUrl}>
-            photography
-          </Link>
-          <Link className="hide-sm" href={site.exchangeUrl}>
-            korea-exchange
-          </Link>
+          <Link href={site.photographyUrl}>photography</Link>
+          <Link href={site.exchangeUrl}>korea-exchange</Link>
+          <Link href="https://kosmiha.eu/">portfolio</Link>
           <ThemeToggle />
         </nav>
       </div>

@@ -119,11 +119,7 @@ p {
   cursor: pointer;
 }
 
-@media (max-width: 600px) {
-  .nav-links .hide-sm {
-    display: none;
-  }
-}
+
 
 /* ── Sections ── */
 
@@ -694,4 +690,9 @@ body:has(dialog[open]) {
 
 .form-status.is-error {
   color: #ff6b6b;
+}
+/* Nav: wrap onto a second row on phones */
+@media (max-width: 600px) {
+  .nav-inner { height: auto; flex-wrap: wrap; padding-block: 12px; }
+  .nav-links { flex-wrap: wrap; gap: 10px 18px; }
 }
