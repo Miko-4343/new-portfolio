@@ -3,39 +3,289 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Korea Exchange | under construction</title>
+  <title>Korean Chronicles | Miha Kos</title>
+  <meta name="description" content="An atmospheric photographic archive of the Korean peninsula, gathered in fog, neon, and stone.">
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
   <style>
-    :root { --bg:#f6f5f0; --fg:#1b1d1f; --muted:#5c6168; --line:#d6d3c8; --accent:#0b7a4b; }
+    :root {
+      --bg: #f6f5f0; --panel: #ecebe4; --fg: #1b1d1f; --muted: #5c6168;
+      --line: #d6d3c8; --accent: #0b7a4b; --accent-fg: #f6f5f0;
+      --font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117; --panel: #151b23; --fg: #d7dde5; --muted: #8b949e;
+      --line: #262c34; --accent: #3fb950; --accent-fg: #0d1117;
+    }
     @media (prefers-color-scheme: dark) {
-      :root { --bg:#0d1117; --fg:#d7dde5; --muted:#8b949e; --line:#262c34; --accent:#3fb950; }
+      :root:not([data-theme="light"]) {
+        --bg: #0d1117; --panel: #151b23; --fg: #d7dde5; --muted: #8b949e;
+        --line: #262c34; --accent: #3fb950; --accent-fg: #0d1117;
+      }
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: var(--bg); color: var(--fg);
-      font: 15px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      padding: 24px;
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: var(--font); font-size: 15px; line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
-    main { width: 100%; max-width: 560px; border: 1px solid var(--line); padding: 28px; }
-    .ps { color: var(--accent); margin-right: 8px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    p { margin: 0 0 1em; }
+    ::selection { background: var(--accent); color: var(--accent-fg); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .muted { color: var(--muted); }
-    .cursor {
-      display: inline-block; width: .55em; height: 1em; background: var(--accent);
-      vertical-align: -0.15em; margin-left: 4px; animation: blink 1.1s steps(1) infinite;
+    .accent { color: var(--accent); }
+    .ps { color: var(--accent); margin-right: 10px; }
+
+    .wrap { max-width: 880px; margin-inline: auto; padding-inline: 24px; }
+    .wrap-wide { max-width: 1280px; margin-inline: auto; padding-inline: 24px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
     }
-    @keyframes blink { 50% { opacity: 0; } }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 56px;
+    }
+    .prompt { font-weight: 700; }
+    .prompt .at { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 20px; color: var(--muted); }
+    .nav-links a:hover, .toggle:hover { color: var(--accent); }
+    .toggle {
+      color: var(--muted); background: none; border: 1px solid var(--line);
+      padding: 2px 10px; cursor: pointer; font: inherit;
+    }
+    @media (max-width: 600px) { .nav-links .hide-sm { display: none; } }
+
+    /* Sections */
+    .section { padding-block: 72px; border-top: 1px solid var(--line); }
+    .cmd { font-size: 15px; font-weight: 700; margin: 0 0 28px; }
+    .cmd .ps { color: var(--accent); }
+    .md-h {
+      font-size: clamp(22px, 3.4vw, 30px); line-height: 1.3; font-weight: 700;
+      margin: 0 0 24px; letter-spacing: -0.01em;
+    }
+    .md-h::before { content: "# "; color: var(--accent); }
+
+    /* Hero */
+    .hero { padding-block: 80px 96px; }
+    .term { border: 1px solid var(--line); background: var(--panel); margin-bottom: 48px; }
+    .term-bar {
+      display: flex; gap: 8px; align-items: center; padding: 10px 14px;
+      border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px;
+    }
+    .term-bar i {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1px solid var(--muted); display: inline-block;
+    }
+    .term-body { padding: 18px 20px; }
+    .term-body div + div { margin-top: 10px; }
+    .term-body .out { color: var(--muted); padding-left: 20px; }
+    .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); margin-right: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 6.2vw, 58px); line-height: 1.12; letter-spacing: -0.03em;
+      font-weight: 800; margin: 0 0 28px;
+    }
+    .lede { max-width: 640px; color: var(--muted); font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      font: inherit; font-weight: 700; padding: 10px 18px;
+      border: 1px solid var(--fg); background: transparent; color: var(--fg);
+      cursor: pointer; transition: background .12s, color .12s, border-color .12s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .btn-primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+    /* Volumes */
+    .volumes-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+    .volumes-head .count { color: var(--muted); }
+    .volumes {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .volume {
+      position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: 300px; padding: 18px; border: 1px solid var(--line);
+      background: linear-gradient(160deg, var(--panel), var(--bg));
+      overflow: hidden;
+    }
+    .volume:hover { border-color: var(--accent); }
+    .volume .cover {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: .85;
+    }
+    .volume::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent), transparent 65%);
+    }
+    .volume > * { position: relative; z-index: 1; }
+    .volume .num { position: absolute; top: 18px; left: 18px; z-index: 1; color: var(--muted); font-size: 13px; }
+    .volume .place { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    .volume h3 { font-size: 22px; margin: 4px 0 12px; letter-spacing: -0.01em; }
+    .volume .date { font-size: 13px; color: var(--muted); }
+    .volume.soon { border-style: dashed; background: var(--panel); align-items: center; justify-content: center; text-align: center; }
+    .volume.soon::after { display: none; }
+    .volume.soon .num { top: 50%; left: 50%; transform: translate(-50%, -90px); }
+    .volume.soon .label { color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+
+    /* Statement */
+    .statement-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+    .statement-grid .lead { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.5; margin: 0; }
+    @media (max-width: 720px) { .statement-grid { grid-template-columns: 1fr; } }
+
+    /* Footer */
+    .footer { border-top: 1px solid var(--line); padding-block: 40px 56px; color: var(--muted); font-size: 13px; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+    .footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer a:hover { color: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
+  <header class="nav">
+    <div class="wrap-wide nav-inner">
+      <a href="#top" class="prompt"><span class="at">~/</span>korean-chronicles</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#volumes">volumes</a>
+        <a href="#statement">statement</a>
+        <a class="hide-sm" href="https://gallery.kosmiha.eu">photography</a>
+        <a class="hide-sm" href="https://kosmiha.eu">portfolio</a>
+        <button type="button" class="toggle" id="theme-toggle" aria-label="Toggle theme">theme</button>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <div><span class="ps">$</span>ls ~/korea-exchange</div>
-    <div class="muted">ls: cannot access: korean exchange is under construction<span class="cursor"></span></div>
-    <p style="margin-top:24px">My korean exchange story will be published soon.</p>
-    <p class="muted" style="margin:0">&larr; <a href="https://kosmiha.eu">back to kosmiha.eu</a></p>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="term" aria-label="Summary">
+          <div class="term-bar">
+            <i></i><i></i><i></i>
+            <span style="margin-left: 8px;">Seoul, KR</span>
+          </div>
+          <div class="term-body">
+            <div><span class="accent">$</span> whoami</div>
+            <div class="out">Miha Kos — photographic archive</div>
+            <div><span class="accent">$</span> cat status.txt</div>
+            <div class="out"><span class="dot"></span>An ongoing archive · 2026</div>
+          </div>
+        </div>
+
+        <h1>Korean Chronicles<span class="accent">.</span></h1>
+        <p class="lede">
+          An atmospheric archive of the Korean peninsula — volumes gathered in
+          fog, neon, and stone.
+        </p>
+        <div class="actions">
+          <a href="#volumes" class="btn btn-primary">[ view volumes ]</a>
+          <a href="#statement" class="btn">[ statement ]</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="volumes">
+      <div class="wrap-wide">
+        <div class="volumes-head">
+          <div>
+            <h2 class="cmd"><span class="ps">$</span>ls volumes/</h2>
+            <h3 class="md-h" style="margin-bottom:0">Volumes</h3>
+          </div>
+          <span class="count">4 of ∞</span>
+        </div>
+
+        <div class="volumes">
+          <article class="volume">
+            <span class="num">01</span>
+            <p class="place">Seoul</p>
+            <h3>Seoul</h3>
+            <span class="date">2023-04-15</span>
+          </article>
+          <article class="volume">
+            <span class="num">02</span>
+            <p class="place">Busan</p>
+            <h3>Busan</h3>
+            <span class="date">2023-10-20</span>
+          </article>
+          <article class="volume">
+            <span class="num">03</span>
+            <p class="place">Jeju Island</p>
+            <h3>Jeju</h3>
+            <span class="date">2024-07-08</span>
+          </article>
+          <article class="volume">
+            <span class="num">04</span>
+            <p class="place">Gyeongju</p>
+            <h3>Gyeongju</h3>
+            <span class="date">2025-10-05</span>
+          </article>
+          <article class="volume soon">
+            <span class="num">05</span>
+            <span class="label">In progress</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="statement">
+      <div class="wrap">
+        <h2 class="cmd"><span class="ps">$</span>cat statement.md</h2>
+        <div class="statement-grid">
+          <div class="muted" style="letter-spacing:.12em;text-transform:uppercase;font-size:13px;">Statement</div>
+          <p class="lead">
+            Four journeys across a peninsula of fog, neon, and stone — collected
+            not as a guide, but as a quiet record of light. This archive grows
+            with every return.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap-wide">
+      <div class="footer-row">
+        <div>
+          <div style="font-weight:700;color:var(--fg);">Korean Chronicles</div>
+          <div>An ongoing archive · 2026</div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="https://gallery.kosmiha.eu">photography</a>
+          <a href="https://kosmiha.eu">portfolio</a>
+          <a href="mailto:contact@kosmiha.eu">email</a>
+          <a href="https://github.com/Miko-4343" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="https://www.linkedin.com/in/miha-kos-575422332/" target="_blank" rel="noopener noreferrer">linkedin</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("theme-toggle");
+      btn.addEventListener("click", () => {
+        const cur = document.documentElement.dataset.theme ||
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>
