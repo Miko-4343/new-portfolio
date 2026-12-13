@@ -65,7 +65,7 @@
       color: var(--muted); background: none; border: 1px solid var(--line);
       padding: 2px 10px; cursor: pointer; font: inherit;
     }
-    @media (max-width: 600px) { .nav-links .hide-sm { display: none; } }
+    
 
     /* Gallery */
     .gallery-page { padding-block: 56px 96px; }
@@ -137,6 +137,11 @@
     .footer a:hover { color: var(--accent); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* Nav: wrap onto a second row on phones */
+@media (max-width: 600px) {
+  .nav-inner { height: auto; flex-wrap: wrap; padding-block: 12px; }
+  .nav-links { flex-wrap: wrap; gap: 10px 18px; }
+}
   </style>
 </head>
 <body>
@@ -144,13 +149,14 @@
     <div class="wrap-wide nav-inner">
       <a href="https://kosmiha.eu/" class="prompt"><span class="at">~/</span>miha-kos</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="https://kosmiha.eu/#about">about</a>
-        <a href="https://kosmiha.eu/#contact">contact</a>
-        <a class="hide-sm" href="https://kosmiha.eu/">portfolio</a>
+        <a href="https://gallery.kosmiha.eu/">photography</a>
+        <a href="https://korea-exchange.kosmiha.eu/">korea-exchange</a>
+        <a href="https://kosmiha.eu/">portfolio</a>
         <button type="button" class="toggle" id="theme-toggle" aria-label="Toggle theme">theme</button>
       </nav>
     </div>
   </header>
+
 
   <main class="wrap-wide gallery-page">
     <h1 class="page-title"><span class="ps">$</span>ls ~/photography</h1>

@@ -51,7 +51,7 @@
       color: var(--muted); background: none; border: 1px solid var(--line);
       padding: 2px 10px; cursor: pointer; font: inherit;
     }
-    @media (max-width: 600px) { .nav-links .hide-sm { display: none; } }
+    
 
     /* Sections */
     .section { padding-block: 72px; border-top: 1px solid var(--line); }
@@ -164,3 +164,9 @@ a.volume { color: inherit; }
 .entry-meta { color: var(--muted); margin-bottom: 48px; }
 .entry-body { max-width: 680px; font-size: 16px; }
 .entry-body p { margin-bottom: 1.2em; }
+
+/* Nav: wrap onto a second row on phones */
+@media (max-width: 600px) {
+  .nav-inner { height: auto; flex-wrap: wrap; padding-block: 12px; }
+  .nav-links { flex-wrap: wrap; gap: 10px 18px; }
+}
